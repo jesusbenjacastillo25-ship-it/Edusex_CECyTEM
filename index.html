@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSex CECyTEM - Plataforma Interactiva de ESI</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f7f5;
+      color: #212529;
+      padding-bottom: 3rem;
+    }
+
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #022c22 0%, #047857 100%);
+      color: white;
+      border-radius: 1.25rem;
+    }
+
+    .text-cecytem {
+      color: #047857 !important;
+    }
+
+    .border-cecytem {
+      border-color: #059669 !important;
+    }
+
+    .btn-cecytem {
+      background-color: #047857;
+      border-color: #047857;
+      color: #ffffff;
+    }
+
+    .btn-cecytem:hover {
+      background-color: #065f46;
+      border-color: #065f46;
+      color: #ffffff;
+    }
+
+    .btn-outline-cecytem {
+      color: #047857;
+      border-color: #047857;
+    }
+
+    .btn-outline-cecytem:hover {
+      background-color: #047857;
+      color: #ffffff;
+    }
+
+    .quick-card {
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.08);
+      height: 100%;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,0.1) !important;
+      border-color: #059669;
+    }
+
+    .nav-options-bar {
+      background-color: #14241e;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+      scrollbar-color: #ffc107 #14241e;
+    }
+
+    .nav-options-bar::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .nav-options-bar::-webkit-scrollbar-track {
+      background: #14241e;
+    }
+
+    .nav-options-bar::-webkit-scrollbar-thumb {
+      background: #ffc107;
+      border-radius: 10px;
+    }
+
+    .pill-option {
+      background-color: #1f352d;
+      color: #d1fae5;
+      border: none;
+      border-radius: 50rem;
+      padding: 0.5rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease-in-out;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .pill-option:hover {
+      background-color: #2b493e;
+      color: #ffffff;
+    }
+
+    .pill-option.active {
+      background-color: #ffc107 !important;
+      color: #000000 !important;
+      box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+    }
+
+    .chat-box {
+      height: 400px;
+      overflow-y: auto;
+      background-color: #ecfdf5;
+      border-radius: 0.75rem;
+    }
+
+    .msg-bubble {
+      max-width: 80%;
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.925rem;
+      line-height: 1.4;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .msg-bot {
+      background-color: #ffffff;
+      color: #1e293b;
+      border-bottom-left-radius: 0.25rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .msg-user {
+      background-color: #047857;
+      color: #ffffff;
+      border-bottom-right-radius: 0.25rem;
+      margin-left: auto;
+    }
+
+    .faq-btn {
+      text-align: left;
+      white-space: normal;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .faq-btn:hover {
+      background-color: #d1fae5;
+      border-color: #059669;
+      color: #064e3b;
+    }
+
+    .typing-indicator span {
+      height: 8px;
+      width: 8px;
+      float: left;
+      margin: 0 1px;
+      background-color: #9E9E9E;
+      display: block;
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+
+    .typing-indicator span:nth-of-type(1) { animation: 1s blink infinite 0.3333s; }
+    .typing-indicator span:nth-of-type(2) { animation: 1s blink infinite 0.6666s; }
+    .typing-indicator span:nth-of-type(3) { animation: 1s blink infinite 0.9999s; }
+
+    @keyframes blink {
+      50% { opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .img-zoomable {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .img-zoomable:hover {
+      transform: scale(1.02);
+      filter: brightness(0.95);
+    }
+
+    .leopardo-badge-img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 1rem;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .section-content {
+      display: none;
+    }
+
+    .section-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="bg-gradient-primary text-white shadow-sm">
+    <div class="container py-2 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2" onclick="showSection('inicio')" role="button">
+        <span class="badge bg-warning text-dark fw-bold px-2 py-1 fs-6">CECyTEM</span>
+        <span class="fs-4 fw-bold">EduSex CECyTEM</span>
+      </div>
+      <span class="badge bg-white text-cecytem fw-bold rounded-pill d-none d-md-inline-block">Plantel Villa Victoria</span>
+    </div>
+  </header>
+
+  <nav class="nav-options-bar sticky-top shadow py-2 px-3">
+    <div class="container d-flex gap-2 flex-nowrap align-items-center">
+      <button class="pill-option active" id="btn-inicio" onclick="showSection('inicio')">
+        <i class="bi bi-house-door-fill"></i> Inicio
+      </button>
+      <button class="pill-option" id="btn-que-es" onclick="showSection('que-es')">
+        <i class="bi bi-book-fill"></i> ¿Qué es ESI?
+      </button>
+      <button class="pill-option" id="btn-prevencion" onclick="showSection('prevencion')">
+        <i class="bi bi-shield-check"></i> Prevención
+      </button>
+      <button class="pill-option" id="btn-causas" onclick="showSection('causas')">
+        <i class="bi bi-exclamation-triangle-fill"></i> Salud e Impacto
+      </button>
+      <button class="pill-option" id="btn-metodos" onclick="showSection('metodos')">
+        <i class="bi bi-capsule"></i> Anticonceptivos
+      </button>
+      <button class="pill-option" id="btn-campana" onclick="showSection('campana')">
+        <i class="bi bi-megaphone-fill"></i> Campaña
+      </button>
+      <button class="pill-option" id="btn-desarrolladores" onclick="showSection('desarrolladores')">
+        <i class="bi bi-people-fill"></i> Creadores
+      </button>
+      <button class="pill-option" id="btn-chatbot" onclick="showSection('chatbot')">
+        <i class="bi bi-robot"></i> Chatbot
+      </button>
+      <button class="pill-option" id="btn-cuestionario" onclick="showSection('cuestionario')">
+        <i class="bi bi-patch-check-fill"></i> Evaluación
+      </button>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+
+    <!-- SECCIÓN 1: INICIO (CON IMAGEN DE LEOPARDO 1) -->
+    <section id="sec-inicio" class="section-content active">
+      <div class="hero-card p-4 p-md-5 mb-4 shadow">
+        <div class="row align-items-center g-3">
+          <div class="col-md-9">
+            <span class="badge bg-warning text-dark mb-2 fs-6">Plataforma Educativa Oficial CECyTEM</span>
+            <h1 class="display-4 fw-bold mb-3">EduSex CECyTEM</h1>
+            <p class="lead mb-0">Tu espacio seguro, científico e interactivo sobre Educación Sexual Integral (ESI). Infórmate, resuelve tus dudas y evalúa tus conocimientos de manera confidencial.</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <img src="leopardo1.png" alt="Mascota Leopardo CECyTEM" class="leopardo-badge-img" onerror="this.src='https://via.placeholder.com/120x120/ffffff/047857?text=Leopardo+1'">
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 text-center">
+          <h2 class="h4 fw-bold text-cecytem mb-2"><i class="bi bi-building me-2"></i>CECyTEM Plantel Villa Victoria</h2>
+          <p class="text-muted mb-3">El CECyTEM te da la bienvenida para conocer esta plataforma informativa creada por los estudiantes:</p>
+          <div class="mb-3">
+            <img src="cecy.jpeg" alt="Foto del Plantel CECyTEM Villa Victoria" class="img-fluid rounded-4 shadow-sm" style="max-height: 400px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/800x400?text=Plantel+CECyTEM+Villa+Victoria'">
+          </div>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-light text-dark border px-3 py-2">1. Saraí Sánchez Velázquez</span>
+            <span class="badge bg-light text-dark border px-3 py-2">2. Maricela García Pérez</span>
+            <span class="badge bg-light text-dark border px-3 py-2">3. Jonatan Jesús Velázquez Moreno</span>
+            <span class="badge bg-light text-dark border px-3 py-2">4. Saraí Ahastari Cruz Quintana</span>
+            <span class="badge bg-light text-dark border px-3 py-2">5. Jesús Benjamín Castillo Gil</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-4 bg-white">
+        <div class="card-body p-4">
+          <h2 class="h4 fw-bold text-dark mb-2"><i class="bi bi-heart-pulse-fill text-danger me-2"></i>¡Te damos la bienvenida a EduSex CECyTEM!</h2>
+          <p class="card-text text-secondary mb-0">Esta plataforma ha sido diseñada especialmente para la comunidad estudiantil del CECyTEM. Aquí encontrarás información científica, veraz y libre de prejuicios sobre tu salud sexual y reproductiva. Navega por las opciones en la barra superior para explorar cada sección, interactuar con nuestro Chatbot o ponerte a prueba en el cuestionario evaluativo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: ¿QUÉ ES Y POR QUÉ SUCEDE LA ESI? -->
+    <section id="sec-que-es" class="section-content">
+      <div class="mb-3">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">¿Qué es y por qué sucede la ESI?</h2>
+        <p class="text-muted">Un derecho humano fundamental orientado al bienestar, la salud y la toma de decisiones informadas.</p>
+      </div>
+
+      <div class="card shadow-sm border-0 border-start border-4 border-cecytem mb-4">
+        <div class="card-body p-4">
+          <h2 class="h5 fw-bold text-cecytem">Definición Oficial</h2>
+          <p class="mb-0">La <strong>Educación Sexual Integral (ESI)</strong> es un proceso de enseñanza y aprendizaje basado en la evidencia científica que aborda los aspectos biológicos, psicológicos, sociales, afectivos y éticos de la sexualidad. Proporciona herramientas para tomar decisiones conscientes y respetuosas sobre tu cuerpo y tu vida.</p>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 border-start border-4 border-success mb-4 bg-light">
+        <div class="card-body p-4">
+          <h2 class="h5 fw-bold text-success">¿Por qué sucede y se implementa la ESI?</h2>
+          <p class="mb-2"><strong>La ESI surge como una respuesta educativa a necesidades urgentes de la sociedad:</strong></p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Combate a la Desinformación:</strong> Reemplaza mitos y falsas creencias con datos biológicos verificados.</li>
+            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Reducción de Riesgos de Salud:</strong> Previene embarazos no planificados e Infecciones de Transmisión Sexual (ITS).</li>
+            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Prevención de la Violencia:</strong> Promueve el consentimiento, la equidad de género y la detección temprana del abuso o la violencia.</li>
+            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Desarrollo Emocional:</strong> Fomenta la autoestima, el respeto mutuo, la empatía y relaciones afectivas sanas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <img src="aspecto_biologico_ESI.png" class="card-img-top" alt="Aspecto Biológico" onerror="this.src='https://via.placeholder.com/400x200?text=Aspecto+Biol%C3%B3gico'">
+            <div class="card-body">
+              <h3 class="h6 fw-bold">1. Aspecto Biológico</h3>
+              <p class="card-text small text-muted">Anatomía, fisiología del aparato reproductor, cambios en la pubertad, respuesta sexual y prevención de ITS.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <img src="aspecto_afectivo.webp" class="card-img-top" alt="Aspecto Afectivo" onerror="this.src='https://via.placeholder.com/400x200?text=Aspecto+Afectivo'">
+            <div class="card-body">
+              <h3 class="h6 fw-bold">2. Aspecto Afectivo y Emocional</h3>
+              <p class="card-text small text-muted">Reconocimiento de emociones, autoestima, empatía y comunicación asertiva para relaciones sanas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <img src="aspecto_social.webp" class="card-img-top" alt="Aspecto Social" onerror="this.src='https://via.placeholder.com/400x200?text=Aspecto+Social'">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold">3. Aspecto Social y Derechos Sexuales y Reproductivos</h3>
+              <p class="card-text small text-muted">Consentimiento libre, equidad de género, diversidad y Derechos Sexuales y Reproductivos de la Juventud.</p>
+              <a href="https://www.gob.mx/salud/documentos/derechos-sexuales-y-reproductivos?state=published" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cecytem rounded-pill mt-auto">
+                <i class="bi bi-box-arrow-up-right me-1"></i> Consultar Derechos Sexuales (Gob.mx)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: PREVENCIÓN DEL EMBARAZO (CON IMAGEN DE LEOPARDO 2) -->
+    <section id="sec-prevencion" class="section-content">
+      <div class="mb-3">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between bg-white p-4 rounded-4 shadow-sm mb-4 gap-3">
+        <div>
+          <h2 class="fw-bold mb-1">Prevención del Embarazo en la Adolescencia</h2>
+          <p class="text-muted mb-2">Herramientas, estrategias y toma de decisiones conscientes para construir tu proyecto de vida.</p>
+          <a href="https://salud.edomex.gob.mx/isem/prevencion_embarazo" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cecytem rounded-pill">
+            <i class="bi bi-box-arrow-up-right me-1"></i> Conoce más sobre prevención del embarazo adolescente (ISEM)
+          </a>
+        </div>
+        <img src="leopardo2.png" alt="Leopardo Prevención CECyTEM" class="leopardo-badge-img" onerror="this.src='https://via.placeholder.com/120x120/ffffff/047857?text=Leopardo+2'">
+      </div>
+
+      <div class="mb-4 text-center">
+        <img src="prevencion_embarazo.png" alt="Prevención del Embarazo" class="img-fluid rounded-4 shadow-sm" style="max-height: 300px; width: 100%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/900x300?text=Prevenci%C3%B3n+del+Embarazo'">
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <img src="doblemetodo.jpg" class="card-img-top" alt="Doble Protección" onerror="this.src='https://via.placeholder.com/400x200?text=Doble+Protecci%C3%B3n'">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold text-cecytem mb-3">Estrategia de Doble Protección</h3>
+              <p class="card-text">Consiste en combinar de forma simultánea dos métodos anticonceptivos durante la relación sexual:</p>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-transparent"><strong>1. Método de Barrera (Condón):</strong> Evita embarazos y protege contra Infecciones de Transmisión Sexual (ITS/VIH).</li>
+                <li class="list-group-item bg-transparent"><strong>2. Método Hormonal o DIU:</strong> Proporciona más del 99% de efectividad para prevenir embarazos de forma continua.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <img src="servicios_amigables.webp" class="card-img-top" alt="Servicios Amigables" onerror="this.src='https://via.placeholder.com/400x200?text=Servicios+Amigables'">
+            <div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5 fw-bold text-success mb-3">Servicios Amigables y Clínica Villa Victoria</h3>
+              <p class="card-text">Son módulos de atención confidencial y gratuita disponibles en los Centros de Salud Públicos:</p>
+              <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item bg-transparent">Orientación profesional sin prejuicios ni necesidad de ir acompañado.</li>
+                <li class="list-group-item bg-transparent">Entrega gratuita de preservativos, pastillas de emergencia e implantes.</li>
+                <li class="list-group-item bg-transparent">Consejería personalizada sobre tu proyecto de vida.</li>
+              </ul>
+              <a href="https://citas-imss.correodehoy.com.mx/villa-victoria/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-cecytem rounded-pill mt-auto fw-bold">
+                <i class="bi bi-hospital me-1"></i> Ir a Clínica IMSS Villa Victoria
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CAUSAS Y CONSECUENCIAS -->
+    <section id="sec-causas" class="section-content">
+      <div class="mb-3">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Causas y Consecuencias en la Salud Sexual</h2>
+        <p class="text-muted">Análisis de factores de riesgo y el impacto de la desinformación en los adolescentes.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0 border-top border-4 border-danger">
+            <img src="impasto_embarazo.png" class="card-img-top" alt="Riesgos del Embarazo" onerror="this.src='https://via.placeholder.com/400x200?text=Impacto+Embarazo+Adolescente'">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold text-danger mb-3">Embarazo No Planificado en la Adolescencia</h3>
+              <h4 class="h6 fw-bold">Causas Principales:</h4>
+              <ul class="small text-muted">
+                <li>Falta de acceso a información objetiva y métodos anticonceptivos.</li>
+                <li>Uso inconsistente o incorrecto del condón y otros métodos.</li>
+                <li>Presión social, de pareja o mitos sobre la primera relación sexual.</li>
+              </ul>
+              <h4 class="h6 fw-bold mt-3">Consecuencias:</h4>
+              <ul class="small text-muted mb-0">
+                <li>Riesgos médicos elevados (preeclampsia, parto prematuro).</li>
+                <li>Deserción o interrupción de estudios a nivel medio superior.</li>
+                <li>Impacto socioeconómico y alteración del proyecto de vida.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0 border-top border-4 border-warning">
+            <img src="impacto_its.png" class="card-img-top" alt="Riesgos ITS" onerror="this.src='https://via.placeholder.com/400x200?text=Prevenci%C3%B3n+ITS'">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold text-warning mb-3">Infecciones de Transmisión Sexual (ITS)</h3>
+              <h4 class="h6 fw-bold">Causas Principales:</h4>
+              <ul class="small text-muted">
+                <li>Relaciones sexuales sin protección de barrera (condón).</li>
+                <li>Desconocimiento sobre ITS asintomáticas (como VPH o Clamidia).</li>
+                <li>Falta de revisiones médicas periódicas y pruebas de diagnóstico.</li>
+              </ul>
+              <h4 class="h6 fw-bold mt-3">Consecuencias:</h4>
+              <ul class="small text-muted mb-0">
+                <li>Daños crónicos a la salud reproductiva e infertilidad.</li>
+                <li>Transmisión a otras personas por falta de síntomas visibles.</li>
+                <li>Complicaciones severas en la salud general sin tratamiento oportuno.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: MÉTODOS ANTICONCEPTIVOS -->
+    <section id="sec-metodos" class="section-content">
+      <div class="mb-3">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Catálogo de Métodos Anticonceptivos</h2>
+        <p class="text-muted mb-3">Conoce las distintas alternativas, su efectividad y si protegen contra ITS.</p>
+        <a href="https://www.reproduccionasistida.org/metodos-anticonceptivos/" target="_blank" rel="noopener noreferrer" class="btn btn-cecytem rounded-pill fw-bold shadow-sm">
+          <i class="bi bi-box-arrow-up-right me-1"></i> Guía Completa de Métodos Anticonceptivos
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 col-sm-6">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="position-relative">
+              <img src="condon.webp" class="card-img-top" alt="Condón" onerror="this.src='https://via.placeholder.com/400x250?text=Cond%C3%B3n'">
+              <span class="badge bg-success position-absolute top-0 start-0 m-2">Barrera</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold">Condón Masculino / Femenino</h3>
+              <p class="small text-muted mb-2">Funda de látex o poliuretano que impide el paso de espermatozoides y microorganismos patógenos.</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                <small class="fw-bold text-dark">Efectividad: 85%-98%</small>
+                <span class="badge bg-success">Protege contra ITS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="position-relative">
+              <img src="pastilla.webp" class="card-img-top" alt="Pastillas" onerror="this.src='https://via.placeholder.com/400x250?text=Pastillas'">
+              <span class="badge bg-info text-dark position-absolute top-0 start-0 m-2">Hormonal</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold">Pastillas Anticonceptivas</h3>
+              <p class="small text-muted mb-2">Comprimidos de toma diaria que inhiben la ovulación y espesan el moco cervical.</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                <small class="fw-bold text-dark">Efectividad: 91%-99%</small>
+                <span class="badge bg-danger">NO protege contra ITS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="position-relative">
+              <img src="implante.avif" class="card-img-top" alt="Implante" onerror="this.src='https://via.placeholder.com/400x250?text=Implante'">
+              <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">Larga Duración</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold">Implante Subdérmico</h3>
+              <p class="small text-muted mb-2">Pequeña varilla flexible colocada bajo la piel que libera hormonas de 3 a 5 años.</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                <small class="fw-bold text-dark">Efectividad: +99%</small>
+                <span class="badge bg-danger">NO protege contra ITS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="position-relative">
+              <img src="R.jpeg" class="card-img-top" alt="DIU" onerror="this.src='https://via.placeholder.com/400x250?text=DIU'">
+              <span class="badge bg-secondary position-absolute top-0 start-0 m-2">DIU</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold">DIU de Cobre / Hormonal</h3>
+              <p class="small text-muted mb-2">Dispositivo en forma de T colocado dentro del útero por personal médico especializado.</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                <small class="fw-bold text-dark">Efectividad: +99%</small>
+                <span class="badge bg-danger">NO protege contra ITS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="position-relative">
+              <img src="pae.webp" class="card-img-top" alt="PAE" onerror="this.src='https://via.placeholder.com/400x250?text=PAE'">
+              <span class="badge bg-danger position-absolute top-0 start-0 m-2">Emergencia</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold">Pastilla de Emergencia (PAE)</h3>
+              <p class="small text-muted mb-2">Uso exclusivo de emergencia dentro de las primeras 72 horas tras una relación sin protección.</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                <small class="fw-bold text-dark">Efectividad: Hasta 95%</small>
+                <span class="badge bg-danger">NO protege contra ITS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="position-relative">
+              <img src="inyeccion.webp" class="card-img-top" alt="Inyección" onerror="this.src='https://via.placeholder.com/400x250?text=Inyecci%C3%B3n'">
+              <span class="badge bg-dark position-absolute top-0 start-0 m-2">Inyectable</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold">Inyecciones Anticonceptivas</h3>
+              <p class="small text-muted mb-2">Aplicación intramuscular mensual o trimestral que inhibe la ovulación.</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                <small class="fw-bold text-dark">Efectividad: 94%-99%</small>
+                <span class="badge bg-danger">NO protege contra ITS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CAMPAÑA DE DIFUSIÓN -->
+    <section id="sec-campana" class="section-content">
+      <div class="mb-3">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Campaña de Difusión #DecidoConInformación</h2>
+        <p class="text-muted">Materiales visuales e infografías educativas diseñadas para nuestra comunidad escolar. <br><span class="badge bg-success"><i class="bi bi-zoom-in me-1"></i>Haz clic en cualquier imagen para verla en tamaño completo</span></p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 shadow-sm border-0 text-center p-2">
+            <img src="infografiaCondon.jpeg" class="img-fluid rounded mb-2 img-zoomable" alt="Infografía Condón" style="height: 300px; object-fit: cover;" onclick="openImageModal(this.src, 'Uso del Condón')" onerror="this.src='https://via.placeholder.com/300x400?text=Infograf%C3%ADa+Cond%C3%B3n'">
+            <h3 class="h6 fw-bold">Uso del Condón</h3>
+            <p class="small text-muted mb-0">Pasos para la colocación y desecho seguro del preservativo.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 shadow-sm border-0 text-center p-2">
+            <img src="InfografiaESI.jpeg" class="img-fluid rounded mb-2 img-zoomable" alt="Infografía ESI" style="height: 300px; object-fit: cover;" onclick="openImageModal(this.src, 'Mitos y Realidades de la ESI')" onerror="this.src='https://via.placeholder.com/300x400?text=Infograf%C3%ADa+ESI'">
+            <h3 class="h6 fw-bold">Mitos y Realidades</h3>
+            <p class="small text-muted mb-0">Aclaración visual de creencias sobre la sexualidad.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 shadow-sm border-0 text-center p-2">
+            <img src="infografiaderecho.jpeg" class="img-fluid rounded mb-2 img-zoomable" alt="Infografía Derechos" style="height: 300px; object-fit: cover;" onclick="openImageModal(this.src, 'Derechos Sexuales de la Juventud')" onerror="this.src='https://via.placeholder.com/300x400?text=Derechos+Sexuales'">
+            <h3 class="h6 fw-bold">Derechos Sexuales</h3>
+            <p class="small text-muted mb-0">Garantías reconocidas para la juventud.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 shadow-sm border-0 text-center p-2">
+            <img src="infografiaSA.jpeg" class="img-fluid rounded mb-2 img-zoomable" alt="Servicios Amigables" style="height: 300px; object-fit: cover;" onclick="openImageModal(this.src, 'Directorio de Servicios Amigables')" onerror="this.src='https://via.placeholder.com/300x400?text=Servicios+Amigables'">
+            <div class="card-body p-2">
+              <h3 class="h6 fw-bold">Servicios Amigables</h3>
+              <p class="small text-muted mb-0">Directorio de atención médica sin costo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: GALERÍA DE DESARROLLADORES -->
+    <section id="sec-desarrolladores" class="section-content">
+      <div class="mb-3">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Galería de Creadores y Desarrolladores</h2>
+        <p class="text-muted">Equipo de estudiantes creadores de EduSex CECyTEM Plantel Villa Victoria.</p>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-4 text-center p-4">
+        <h3 class="h5 fw-bold text-cecytem mb-3"><i class="bi bi-camera-fill me-2"></i>Fotografía del Equipo Creador</h3>
+        <img src="equipo.jpeg" class="img-fluid rounded-4 shadow-sm mx-auto" style="max-height: 450px; object-fit: cover;" alt="Equipo Creador" onerror="this.src='https://via.placeholder.com/800x450?text=Foto+Grupal+del+Equipo'">
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4 col-sm-6 text-center">
+          <div class="card shadow-sm border-0 p-3 h-100">
+            <img src="saraS.jpeg" class="rounded-circle mx-auto mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;" alt="Saraí Sánchez" onerror="this.src='https://via.placeholder.com/120?text=SaraS'">
+            <h4 class="h6 fw-bold mb-1">Saraí Sánchez Velázquez</h4>
+            <span class="badge bg-light text-dark border">Desarrolladora / Investigadora</span>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 text-center">
+          <div class="card shadow-sm border-0 p-3 h-100">
+            <img src="marisela.jpeg" class="rounded-circle mx-auto mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;" alt="Maricela García" onerror="this.src='https://via.placeholder.com/120?text=Maricela'">
+            <h4 class="h6 fw-bold mb-1">Maricela García Pérez</h4>
+            <span class="badge bg-light text-dark border">Desarrolladora / Diseñadora</span>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 text-center">
+          <div class="card shadow-sm border-0 p-3 h-100">
+            <img src="jonvel.jpeg" class="rounded-circle mx-auto mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;" alt="Jonatan Velázquez" onerror="this.src='https://via.placeholder.com/120?text=Jonatan'">
+            <h4 class="h6 fw-bold mb-1">Jonatan Jesús Velázquez Moreno</h4>
+            <span class="badge bg-light text-dark border">Desarrollador Web</span>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 text-center">
+          <div class="card shadow-sm border-0 p-3 h-100">
+            <img src="ahastari.jpeg" class="rounded-circle mx-auto mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;" alt="Saraí Cruz" onerror="this.src='https://via.placeholder.com/120?text=SaraiA'">
+            <h4 class="h6 fw-bold mb-1">Saraí Ahastari Cruz Quintana</h4>
+            <span class="badge bg-light text-dark border">Desarrolladora / Contenidos</span>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 text-center">
+          <div class="card shadow-sm border-0 p-3 h-100">
+            <img src="benja.jpeg" class="rounded-circle mx-auto mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;" alt="Jesús Castillo" onerror="this.src='https://via.placeholder.com/120?text=Benjamin'">
+            <h4 class="h6 fw-bold mb-1">Jesús Benjamín Castillo Gil</h4>
+            <span class="badge bg-light text-dark border">Desarrollador Web</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CHATBOT -->
+    <section id="sec-chatbot" class="section-content">
+      <div class="mb-3">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-robot text-cecytem me-2"></i>Asistente Virtual Chatbot</h2>
+        <p class="text-muted">Formula preguntas en la barra libre de texto o filtra dentro del banco de 50 preguntas sugeridas.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white d-flex align-items-center justify-content-between py-3">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-chat-dots-fill text-warning fs-5"></i>
+                <span class="fw-bold">Chatbot - Salud Sexual ESI</span>
+              </div>
+              <button class="btn btn-sm btn-outline-light rounded-pill" onclick="clearChat()"><i class="bi bi-trash me-1"></i>Limpiar</button>
+            </div>
+
+            <div class="card-body chat-box p-3" id="chat-history">
+              <div class="d-flex mb-3">
+                <div class="msg-bubble msg-bot shadow-sm">
+                  <strong>Chatbot:</strong> ¡Hola! 👋 Soy tu Chatbot asistente ESI de CECyTEM Plantel Villa Victoria. Escribe cualquier duda en el campo inferior o usa el buscador de preguntas sugeridas.
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer bg-white border-top p-2">
+              <form onsubmit="handleUserSubmit(event)" class="d-flex gap-2">
+                <input type="text" id="user-input" class="form-control" placeholder="Escribe tu consulta aquí..." required autocomplete="off">
+                <button type="submit" class="btn btn-cecytem fw-bold px-3"><i class="bi bi-send-fill me-1"></i>Enviar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-light border-bottom py-3">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-search me-1"></i>Buscador de Preguntas Frecuentes</h3>
+              <input type="text" id="faq-search" class="form-control form-control-sm mb-2" placeholder="Buscar concepto o pregunta..." onkeyup="filterFaqs()">
+              
+              <div class="d-flex gap-1 overflow-x-auto pb-1" id="faq-categories">
+                <button class="btn btn-xs btn-cecytem rounded-pill text-nowrap px-2 py-1" onclick="filterCategory('all', this)">Todas (50)</button>
+                <button class="btn btn-xs btn-outline-secondary rounded-pill text-nowrap px-2 py-1" onclick="filterCategory('esi', this)">ESI Básica</button>
+                <button class="btn btn-xs btn-outline-secondary rounded-pill text-nowrap px-2 py-1" onclick="filterCategory('metodos', this)">Métodos</button>
+                <button class="btn btn-xs btn-outline-secondary rounded-pill text-nowrap px-2 py-1" onclick="filterCategory('its', this)">ITS</button>
+                <button class="btn btn-xs btn-outline-secondary rounded-pill text-nowrap px-2 py-1" onclick="filterCategory('mitos', this)">Mitos/Leyes</button>
+              </div>
+            </div>
+
+            <div class="card-body p-2" style="max-height: 380px; overflow-y: auto;" id="faq-list-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CUESTIONARIO EVALUATIVO (CON IMAGEN DE LEOPARDO 3) -->
+    <section id="sec-cuestionario" class="section-content">
+      <div class="mb-3">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-center text-center text-md-start gap-3 mb-4">
+        <img src="leopardo3.png" alt="Leopardo Evaluación CECyTEM" class="leopardo-badge-img" onerror="this.src='https://via.placeholder.com/120x120/ffffff/047857?text=Leopardo+3'">
+        <div>
+          <h2 class="fw-bold mb-1">Evaluación de Conocimientos ESI</h2>
+          <p class="text-muted mb-0">Registra tus datos y responde el cuestionario de 15 preguntas conforme a los contenidos de la página para medir tu aprendizaje.</p>
+        </div>
+      </div>
+
+      <div id="quiz-step-register" class="card shadow-sm border-0" style="max-width: 600px; margin: 0 auto;">
+        <div class="card-body p-4">
+          <h3 class="h5 fw-bold mb-3 text-cecytem"><i class="bi bi-person-lines-fill me-2"></i>Paso 1: Registro del Estudiante</h3>
+          <form id="form-register" onsubmit="startQuiz(event)">
+            <div class="mb-3">
+              <label for="user-name" class="form-label fw-bold small">Nombre Completo *</label>
+              <input type="text" class="form-control" id="user-name" required placeholder="Ej. Ana María López">
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <label for="user-group" class="form-label fw-bold small">Grupo / Semestre *</label>
+                <input type="text" class="form-control" id="user-group" required placeholder="Ej. 401 - IV Semestre">
+              </div>
+              <div class="col-md-6">
+                <label for="user-plantel" class="form-label fw-bold small">Plantel CECyTEM *</label>
+                <input type="text" class="form-control" id="user-plantel" required value="Plantel Villa Victoria">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="user-email" class="form-label fw-bold small">Correo Electrónico (Opcional)</label>
+              <input type="email" class="form-control" id="user-email" placeholder="ejemplo@cecytem.edu.mx">
+            </div>
+
+            <button type="submit" class="btn btn-cecytem w-100 fw-bold py-2 rounded-pill"><i class="bi bi-play-circle-fill me-1"></i>Comenzar Cuestionario (15 Preguntas)</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="quiz-step-questions" class="d-none">
+        <div class="card shadow-sm border-0 mb-3 bg-light">
+          <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center">
+            <span class="small fw-bold text-dark"><i class="bi bi-person-check me-1"></i>Estudiante: <span id="display-user-name" class="text-cecytem">--</span></span>
+            <span class="small fw-bold text-dark"><i class="bi bi-building me-1"></i>Plantel: <span id="display-user-plantel" class="text-cecytem">--</span></span>
+          </div>
+        </div>
+
+        <form id="form-quiz" onsubmit="evaluateQuiz(event)">
+          <div id="questions-container" class="d-flex flex-column gap-3"></div>
+          <button type="submit" class="btn btn-success btn-lg w-100 fw-bold my-4 rounded-pill"><i class="bi bi-check2-circle me-1"></i>Enviar Respuestas y Ver Calificación</button>
+        </form>
+      </div>
+
+      <div id="quiz-step-results" class="d-none">
+        <div class="card shadow-sm border-0 text-center p-4 mx-auto mb-4" style="max-width: 700px;">
+          <div class="card-body">
+            <div class="fs-1 text-warning mb-2"><i class="bi bi-trophy-fill"></i></div>
+            <h3 class="h4 fw-bold">¡Evaluación Finalizada!</h3>
+            <div class="display-4 fw-bold text-cecytem my-2" id="score-text">0 / 15</div>
+            <span class="badge bg-success fs-5 px-3 py-2 rounded-pill mb-3" id="percentage-text">0%</span>
+            <p id="user-info-result" class="text-muted small mb-0"></p>
+          </div>
+        </div>
+
+        <h3 class="h5 fw-bold mb-3"><i class="bi bi-list-check me-2"></i>Desglose Detallado de Respuestas:</h3>
+        <div id="results-breakdown" class="d-flex flex-column gap-2 mb-4"></div>
+
+        <div class="text-center">
+          <button class="btn btn-cecytem fw-bold px-4 rounded-pill" onclick="restartQuiz()"><i class="bi bi-arrow-counterclockwise me-1"></i>Realizar Otra Evaluación</button>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="showSection('inicio')"><i class="bi bi-arrow-left me-1"></i> Regresar al Inicio</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-dark text-white border-0 py-2">
+          <h5 class="modal-title fs-6 fw-bold" id="imageModalLabel"><i class="bi bi-image me-2"></i>Vista de Infografía</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center p-2 bg-black">
+          <img id="modalImage" src="" class="img-fluid rounded" alt="Infografía Ampliada">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white text-center py-3 mt-5">
+    <div class="container">
+      <small>&copy; 2026 EduSex CECyTEM Plantel Villa Victoria - Educación Sexual Integral para el Bienestar Estudiantil.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+      const targetSec = document.getElementById('sec-' + sectionId);
+      if (targetSec) targetSec.classList.add('active');
+
+      document.querySelectorAll('.pill-option').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-' + sectionId);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openImageModal(src, title) {
+      document.getElementById('modalImage').src = src;
+      document.getElementById('imageModalLabel').innerText = title || 'Vista de Infografía';
+      const myModal = new bootstrap.Modal(document.getElementById('imageModal'));
+      myModal.show();
+    }
+
+    const chatbotData = [
+      { cat: 'esi', q: "¿Qué es la Educación Sexual Integral (ESI)?", a: "La ESI es un proceso de enseñanza y aprendizaje científico que abarca aspectos biológicos, psicológicos, sociales, afectivos y éticos de la sexualidad." },
+      { cat: 'esi', q: "¿Por qué se implementa la ESI en el CECyTEM?", a: "Se implementa para prevenir embarazos no planificados e ITS, brindar información científica, eliminar mitos y fomentar relaciones afectivas sanas." },
+      { cat: 'esi', q: "¿Cuáles son los pilares fundamentales de la ESI?", a: "Biológico (anatomía), Afectivo (emociones y respeto), Social (derechos y equidad) y Ético (consentimiento y valores)." },
+      { cat: 'esi', q: "¿Qué es el consentimiento sexual?", a: "Es un acuerdo libre, explícito, informado y reversible para participar en cualquier actividad de índole sexual." },
+      { cat: 'esi', q: "¿Qué son los Derechos Sexuales y Reproductivos?", a: "Derechos humanos garantizados para decidir libremente sobre el cuerpo, acceder a información científica y vivir sin discriminación ni violencia." },
+      { cat: 'esi', q: "¿A qué edad se debe recibir Educación Sexual?", a: "Desde la infancia y adolescencia de forma graduada y adaptada a cada etapa del desarrollo humano." },
+      { cat: 'esi', q: "¿Qué es la autonomía corporal?", a: "El derecho fundamental de cada persona de tomar decisiones propias sobre su cuerpo e integridad física." },
+      { cat: 'esi', q: "¿Qué es la diversidad sexual?", a: "La variedad de orientaciones sexuales e identidades de género que existen en la sociedad, todas dignas de respeto." },
+      { cat: 'esi', q: "¿Cómo saber si estoy en una relación sana?", a: "Si existe respeto mutuo, comunicación honesta, autonomía, igualdad y ausencia total de celos excesivos o violencia." },
+      { cat: 'esi', q: "¿Qué significa vivir una sexualidad placentera y segura?", a: "Disfrutar del cuerpo y la afectividad de manera responsable, informada, consentida y protegida de riesgos de salud." },
+
+      { cat: 'metodos', q: "¿Qué es la doble protección?", a: "Usar simultáneamente un método de barrera (condón) para prevenir ITS más un método hormonal o DIU para máxima eficacia anticonceptiva." },
+      { cat: 'metodos', q: "¿Cuál es la efectividad del condón masculino?", a: "Tiene una efectividad del 85% al 98% si se usa de forma correcta y constante durante toda la relación." },
+      { cat: 'metodos', q: "¿Qué es el Implante Subdérmico?", a: "Varilla plástica flexible colocada bajo la piel del brazo que libera hormonas lentamente con más de 99% de eficacia por 3 a 5 años." },
+      { cat: 'metodos', q: "¿Qué son las pastillas anticonceptivas diarias?", a: "Comprimidos hormonales de toma continua a la misma hora que inhiben la ovulación. No protegen contra ITS." },
+      { cat: 'metodos', q: "¿Cómo funciona el Dispositivo Intrauterino (DIU)?", a: "Pequeña T de cobre u hormonal colocada en el útero por personal médico que impide el paso e implantación de espermatozoides." },
+      { cat: 'metodos', q: "¿Qué es la Pastilla de Anticoncepción de Emergencia (PAE)?", a: "Uso extraordinario dentro de las primeras 72 horas tras una relación sin protección o falla del condón. No debe usarse regularmente." },
+      { cat: 'metodos', q: "¿Las inyecciones anticonceptivas son efectivas?", a: "Sí, de aplicación mensual o trimestral, ofrecen entre 94% y 99% de eficacia anticonceptiva." },
+      { cat: 'metodos', q: "¿Qué hacer si se rompe el condón durante la relación?", a: "Lavar con agua la zona exterior y acudir antes de 72 horas a Servicios Amigables por una Pastilla de Emergencia (PAE)." },
+      { cat: 'metodos', q: "¿Dónde conseguir condones gratuitos?", a: "En Centros de Salud públicos, Unidades de Medicina Familiar y Servicios Amigables para adolescentes." },
+      { cat: 'metodos', q: "¿Los parches anticonceptivos cómo se usan?", a: "Se coloca un parche semanal sobre la piel limpia durante 3 semanas consecutivas y la cuarta semana se descansa." },
+
+      { cat: 'its', q: "¿Qué es el VIH y cómo se diferencia del SIDA?", a: "El VIH es el virus que ataca el sistema inmune; el SIDA es la etapa avanzada de la infección sin tratamiento antirretroviral." },
+      { cat: 'its', q: "¿Cuál es el único método que previene ITS?", a: "El preservativo o condón (masculino y femenino) es el único método anticonceptivo que bloquea la transmisión de ITS." },
+      { cat: 'its', q: "¿Qué es una ITS asintomática?", a: "Infecciones (como Clamidia o VPH) que no generan síntomas visibles iniciales, pero se transmiten y causan secuelas si no se tratan." },
+      { cat: 'its', q: "¿Qué es el Virus del Papiloma Humano (VPH)?", a: "La ITS más frecuente; existen vacunas preventivas y tipos de virus que pueden producir verrugas genitales o cáncer cervicouterino." },
+      { cat: 'its', q: "¿Cómo se contagian las ITS?", a: "Por contacto directo con fluidos sexuales infectados o sangre durante relaciones anales, vaginales u orales sin condón." },
+      { cat: 'its', q: "¿La Gonorrea y la Sífilis tienen cura?", a: "Sí, son infecciones bacterianas curables con antibióticos prescritos por personal médico." },
+      { cat: 'its', q: "¿Cuáles son las señales de alerta de una ITS?", a: "Secreciones inusuales, ardor al orinar, llagas, verrugas, picazón o dolor pélvico persistente." },
+      { cat: 'its', q: "¿Qué es la prueba rápida de VIH?", a: "Un examen de sangre o fluido oral gratuito y confidencial con resultados en menos de 30 minutos." },
+      { cat: 'its', q: "¿El herpes genital se cura?", a: "No se cura definitivamente, pero existen antivirales efectivos para controlar los brotes y síntomas." },
+      { cat: 'its', q: "¿Con qué frecuencia debo hacerme pruebas de ITS?", a: "Al menos una vez al año si se mantiene una vida sexual activa o tras un contacto sin protección." },
+
+      { cat: 'mitos', q: "¿Se puede embarazar en la primera relación sexual?", a: "¡SÍ! Si hay penetración sin anticonceptivo, el riesgo de embarazo existe independientemente de las veces previas." },
+      { cat: 'mitos', q: "¿El método del ritmo o coito interrumpido es seguro?", a: "NO. El líquido preseminal puede contener espermatozoides viables. Tiene hasta un 22% de riesgo de fallo." },
+      { cat: 'mitos', q: "¿Lavarse o ducharse tras la relación evita embarazos?", a: "FALSO. Los espermatozoides ingresan al canal cervical en segundos y las duchas no los eliminan." },
+      { cat: 'mitos', q: "¿Usar dos condones juntos da el doble de seguridad?", a: "FALSO. La fricción entre dos látex provoca que se rompan fácilmente. Usa solo uno." },
+      { cat: 'mitos', q: "¿La pastilla de emergencia causa infertilidad?", a: "FALSO. No causa infertilidad, pero altera el ciclo hormonal si se toma frecuentemente." },
+      { cat: 'mitos', q: "¿La masturbación causa daños a la salud física?", a: "FALSO. Es una práctica de autoexploración completamente inofensiva e higiénica." },
+      { cat: 'mitos', q: "¿Es obligatorio sangrar en la primera relación?", a: "FALSO. El himen varía en elasticidad y no todas las mujeres sangran ni sienten dolor." },
+      { cat: 'mitos', q: "¿Los anticonceptivos hormonales engordan siempre?", a: "FALSO. Los métodos modernos tienen dosis muy bajas que no generan aumento de peso significativo." },
+      { cat: 'mitos', q: "¿Se puede transmitir VIH por besos o caricias?", a: "FALSO. El VIH NO se transmite por saliva, abrazos, besos, sudor ni por compartir trastes o baños." },
+      { cat: 'mitos', q: "¿Los menores de edad pueden pedir condones en clínicas?", a: "¡SÍ! En México, los jóvenes tienen derecho legal a recibir anticonceptivos sin acompañamiento adulto." },
+
+      { cat: 'esi', q: "¿Qué son los Servicios Amigables para Adolescentes?", a: "Espacios confidenciales y gratuitos en Centros de Salud orientados a brindar consejería y anticonceptivos a jóvenes." },
+      { cat: 'esi', q: "¿Debo ir acompañado por mis padres al Servicio Amigable?", a: "No es obligatorio. Tienes derecho a recibir consejería y métodos de forma totalmente confidencial." },
+      { cat: 'esi', q: "¿Qué hacer ante un embarazo no planificado?", a: "Acudir inmediatamente a Servicios Amigables o pedir orientación médica para conocer tus opciones legales y de salud." },
+      { cat: 'esi', q: "¿Qué es la violencia en el noviazgo?", a: "Cualquier acto de agresión física, psicológica, verbal o sexual destinado a dominar o controlar a la pareja." },
+      { cat: 'esi', q: "¿Cómo identificar el chantaje emocional o celos?", a: "Si te prohíbe ver amistades, revisa tu teléfono, te culpa de sus reacciones o condiciona su afecto a cambio de favores sexuales." },
+      { cat: 'esi', q: "¿Qué es el Sexting seguro?", a: "Intercambio consentido de imágenes íntimas. Requiere confianza total, no mostrar rostro ni rasgos identificables." },
+      { cat: 'esi', q: "¿Qué es el Grooming y cómo prevenirlo?", a: "Acoso de un adulto hacia un menor en redes sociales. Nunca compartas fotos ni pactes citas a solas con desconocidos." },
+      { cat: 'esi', q: "¿A dónde acudir si sufro violencia o acoso escolar?", a: "Con las autoridades de tu Plantel CECyTEM o a las líneas telefónicas gratuitas de apoyo a la juventud." },
+      { cat: 'esi', q: "¿El consentimiento dado alcoholizado es válido?", a: "NO. Una persona bajo los efectos severos del alcohol o drogas no tiene capacidad legal ni plena para dar consentimiento." },
+      { cat: 'esi', q: "¿Qué resalta la plataforma EduSex CECyTEM?", a: "Brindar conocimientos científicos con perspectiva de género e inclusión para formar estudiantes libres, sanos y responsables." }
+    ];
+
+    let currentCategory = 'all';
+
+    function initChatbot() {
+      renderFaqList(chatbotData);
+    }
+
+    function renderFaqList(list) {
+      const container = document.getElementById('faq-list-container');
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-muted small text-center my-3">No se encontraron preguntas coincidentes.</p>`;
+        return;
+      }
+
+      list.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-outline-cecytem btn-sm w-100 faq-btn mb-1 text-start';
+        btn.innerHTML = `<i class="bi bi-question-circle-fill me-1 text-cecytem"></i> ${item.q}`;
+        btn.onclick = () => askQuestion(item.q, item.a);
+        container.appendChild(btn);
+      });
+    }
+
+    function filterFaqs() {
+      const query = document.getElementById('faq-search').value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const filtered = chatbotData.filter(item => {
+        const matchCat = (currentCategory === 'all' || item.cat === currentCategory);
+        const qClean = item.q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const matchQuery = qClean.includes(query);
+        return matchCat && matchQuery;
+      });
+      renderFaqList(filtered);
+    }
+
+    function filterCategory(cat, btnElement) {
+      currentCategory = cat;
+      const buttons = document.querySelectorAll('#faq-categories button');
+      buttons.forEach(btn => {
+        btn.classList.remove('btn-cecytem');
+        btn.classList.add('btn-outline-secondary');
+      });
+      if (btnElement) {
+        btnElement.classList.remove('btn-outline-secondary');
+        btnElement.classList.add('btn-cecytem');
+      }
+      filterFaqs();
+    }
+
+    function getSmartResponse(text) {
+      const cleanText = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+      if (cleanText.match(/\b(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal)\b/)) {
+        return "¡Hola! 👋 Qué gusto saludarte. ¿En qué te puedo ayudar hoy sobre la plataforma o tu salud sexual?";
+      }
+
+      if (cleanText.includes("dia es hoy") || cleanText.includes("fecha") || cleanText.includes("que dia estamos")) {
+        const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        return `Hoy es ${new Date().toLocaleDateString('es-ES', opciones)}. 📅 ¿Hay alguna pregunta de ESI en la que te pueda orientar?`;
+      }
+
+      if (cleanText.includes("hora es") || cleanText.includes("la hora")) {
+        return `En este momento son las ${new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}. ⏰`;
+      }
+
+      if (cleanText.includes("como estas") || cleanText.includes("como te va")) {
+        return "¡Todo excelente! 🤖 Listo para ayudarte a resolver tus dudas sobre ESI. ¿Tú cómo te encuentras?";
+      }
+
+      if (cleanText.includes("gracias")) {
+        return "¡De nada! Es un gusto ayudarte. Recuerda siempre tomar decisiones informadas y responsables. 💚";
+      }
+
+      let bestMatch = null;
+      let highestScore = 0;
+
+      chatbotData.forEach(item => {
+        const qClean = item.q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const words = cleanText.split(' ');
+        let matchCount = 0;
+
+        words.forEach(word => {
+          if (word.length > 3 && qClean.includes(word)) {
+            matchCount++;
+          }
+        });
+
+        if (matchCount > highestScore) {
+          highestScore = matchCount;
+          bestMatch = item.a;
+        }
+      });
+
+      if (bestMatch && highestScore > 0) {
+        return bestMatch;
+      }
+
+      return "Entiendo tu duda. Te sugiero revisar el catálogo de anticonceptivos o filtrar entre las 50 preguntas sugeridas en el panel interactivo lateral. 💬";
+    }
+
+    function handleUserSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('user-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      askQuestion(text, getSmartResponse(text));
+      inputEl.value = '';
+    }
+
+    function askQuestion(question, answer) {
+      const history = document.getElementById('chat-history');
+
+      const userDiv = document.createElement('div');
+      userDiv.className = 'd-flex mb-3 justify-content-end';
+      userDiv.innerHTML = `<div class="msg-bubble msg-user shadow-sm"><strong>Tú:</strong> ${question}</div>`;
+      history.appendChild(userDiv);
+      history.scrollTop = history.scrollHeight;
+
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'd-flex mb-3';
+      typingDiv.id = 'typing-indicator-box';
+      typingDiv.innerHTML = `
+        <div class="msg-bubble msg-bot shadow-sm d-flex align-items-center gap-2">
+          <small class="text-muted">Chatbot está escribiendo</small>
+          <div class="typing-indicator"><span></span><span></span><span></span></div>
+        </div>
+      `;
+      history.appendChild(typingDiv);
+      history.scrollTop = history.scrollHeight;
+
+      setTimeout(() => {
+        const indicator = document.getElementById('typing-indicator-box');
+        if (indicator) indicator.remove();
+
+        const botDiv = document.createElement('div');
+        botDiv.className = 'd-flex mb-3';
+        botDiv.innerHTML = `<div class="msg-bubble msg-bot shadow-sm"><strong>Chatbot:</strong> ${answer}</div>`;
+        history.appendChild(botDiv);
+        history.scrollTop = history.scrollHeight;
+      }, 500);
+    }
+
+    function clearChat() {
+      const history = document.getElementById('chat-history');
+      history.innerHTML = `
+        <div class="d-flex mb-3">
+          <div class="msg-bubble msg-bot shadow-sm">
+            <strong>Chatbot:</strong> Chat reiniciado. Escribe tu pregunta o selecciona una en el buscador de la derecha.
+          </div>
+        </div>
+      `;
+    }
+
+    const quizQuestions = [
+      { q: "1. ¿Qué significan las siglas ESI?", options: ["Educación Sexual Integral", "Evaluación Social Inicial", "Estudio Sexual Indispensable"], correct: 0 },
+      { q: "2. ¿Cuál es el ÚNICO método anticonceptivo que previene Infecciones de Transmisión Sexual (ITS)?", options: ["Pastillas anticonceptivas", "Condón masculino y femenino", "Implante subdérmico"], correct: 1 },
+      { q: "3. ¿En qué plazo máximo se recomienda tomar la Pastilla de Emergencia (PAE) tras la relación sin protección?", options: ["Dentro de las primeras 72 horas", "A los 7 días", "En cualquier momento del mes"], correct: 0 },
+      { q: "4. ¿Por qué el método del ritmo o coito interrumpido NO es confiable para prevenir embarazos?", options: ["Porque duele", "Porque el líquido preseminal puede contener espermatozoides activos", "Es 100% seguro si se cuenta bien"], correct: 1 },
+      { q: "5. ¿Qué define de forma correcta al consentimiento sexual?", options: ["Un permiso acordado que jamás se puede cancelar", "Un acuerdo libre, explícito, informado y en todo momento revocable", "Una obligación de la pareja"], correct: 1 },
+      { q: "6. ¿Cuánto tiempo de protección continua ofrece un implante subdérmico?", options: ["De 3 a 5 años", "Únicamente 1 mes", "10 años exactos"], correct: 0 },
+      { q: "7. ¿Las pastillas anticonceptivas protegen contra el VIH y otras ITS?", options: ["Sí, en un 99%", "No, previenen embarazos pero NO protegen contra ITS", "Solo si se toman a tiempo"], correct: 1 },
+      { q: "8. ¿Qué son los Servicios Amigables para Adolescentes?", options: ["Clínicas privadas costosas", "Módulos de salud con atención confidencial, gratuita y profesional para jóvenes", "Páginas web sin médicos"], correct: 1 },
+      { q: "9. ¿Existe riesgo de embarazo durante la primera relación sexual de una persona?", options: ["No, la primera vez no hay riesgo", "Sí, si hay penetración sin método de barrera u hormonal", "Solo si se tienen más de 20 años"], correct: 1 },
+      { q: "10. ¿En qué consiste la Estrategia de Doble Protección?", options: ["Usar dos condones al mismo tiempo", "Usar condón (barrera) más un método hormonal o DIU simultáneamente", "Tomar doble dosis de pastillas"], correct: 1 },
+      { q: "11. ¿Qué caracteriza a una Infección de Transmisión Sexual (ITS) asintomática?", options: ["Causa dolor extremo inmediato", "No presenta síntomas visibles iniciales, pero se contagia y causa secuelas sin tratamiento", "Se cura automáticamente"], correct: 1 },
+      { q: "12. ¿Cuál es la efectividad anticonceptiva del condón masculino con uso correcto y constante?", options: ["50%", "85% a 98%", "100% indiscutible"], correct: 1 },
+      { q: "13. ¿Qué dispositivo en forma de T es colocado dentro del útero por personal médico de salud?", options: ["DIU (Dispositivo Intrauterino)", "Implante subdérmico", "Anillo anticonceptivo"], correct: 0 },
+      { q: "14. ¿Los preservativos (condones) pueden volver a lavarse y reutilizarse?", options: ["Sí, si se lavan bien con agua", "No, son estrictamente de un solo uso", "Sí, si no se rompen"], correct: 1 },
+      { q: "15. ¿Qué beneficio principal ofrece la ESI en la vida de los adolescentes?", options: ["Obligar a tomar decisiones fijas", "Brindar información científica para tomar decisiones informadas, prevenir embarazos e ITS y vivir sin violencia", "Sustituir la opinión médica"], correct: 1 }
+    ];
+
+    let userData = {};
+
+    function startQuiz(e) {
+      e.preventDefault();
+      userData = {
+        name: document.getElementById('user-name').value,
+        group: document.getElementById('user-group').value,
+        plantel: document.getElementById('user-plantel').value,
+        email: document.getElementById('user-email').value
+      };
+
+      document.getElementById('display-user-name').innerText = userData.name + ' (' + userData.group + ')';
+      document.getElementById('display-user-plantel').innerText = userData.plantel;
+
+      renderQuestions();
+
+      document.getElementById('quiz-step-register').classList.add('d-none');
+      document.getElementById('quiz-step-questions').classList.remove('d-none');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((qObj, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'card shadow-sm border-0 p-3';
+
+        let optionsHTML = '';
+        qObj.options.forEach((opt, oIdx) => {
+          optionsHTML += `
+            <div class="form-check my-1">
+              <input class="form-check-input" type="radio" name="q_${idx}" id="q_${idx}_${oIdx}" value="${oIdx}" required>
+              <label class="form-check-label text-secondary" for="q_${idx}_${oIdx}">${opt}</label>
+            </div>
+          `;
+        });
+
+        qCard.innerHTML = `
+          <h4 class="h6 fw-bold text-dark mb-2">${qObj.q}</h4>
+          <div>${optionsHTML}</div>
+        `;
+        container.appendChild(qCard);
+      });
+    }
+
+    function evaluateQuiz(e) {
+      e.preventDefault();
+      let score = 0;
+      const breakdownContainer = document.getElementById('results-breakdown');
+      breakdownContainer.innerHTML = '';
+
+      quizQuestions.forEach((qObj, idx) => {
+        const selectedRadio = document.querySelector(`input[name="q_${idx}"]:checked`);
+        const userAns = selectedRadio ? parseInt(selectedRadio.value) : -1;
+        const isCorrect = userAns === qObj.correct;
+
+        if (isCorrect) score++;
+
+        const resultItem = document.createElement('div');
+        resultItem.className = `card shadow-sm border-0 border-start border-4 ${isCorrect ? 'border-success' : 'border-danger'} p-3`;
+
+        resultItem.innerHTML = `
+          <h5 class="h6 fw-bold mb-1">${qObj.q}</h5>
+          <p class="small text-muted mb-1"><strong>Tu respuesta:</strong> ${userAns !== -1 ? qObj.options[userAns] : 'Sin responder'}</p>
+          ${!isCorrect ? `<p class="small text-success mb-0"><strong>Respuesta Correcta:</strong> ${qObj.options[qObj.correct]}</p>` : ''}
+          <div class="mt-1"><span class="badge ${isCorrect ? 'bg-success' : 'bg-danger'}">${isCorrect ? '✓ Correcto' : '✗ Incorrecto'}</span></div>
+        `;
+
+        breakdownContainer.appendChild(resultItem);
+      });
+
+      const percentage = Math.round((score / 15) * 100);
+
+      document.getElementById('score-text').innerText = `${score} / 15`;
+      document.getElementById('percentage-text').innerText = `${percentage}%`;
+      document.getElementById('user-info-result').innerText = `Estudiante: ${userData.name} | Plantel: ${userData.plantel} | Grupo: ${userData.group}`;
+
+      document.getElementById('quiz-step-questions').classList.add('d-none');
+      document.getElementById('quiz-step-results').classList.remove('d-none');
+    }
+
+    function restartQuiz() {
+      document.getElementById('form-register').reset();
+      document.getElementById('form-quiz').reset();
+      document.getElementById('quiz-step-results').classList.add('d-none');
+      document.getElementById('quiz-step-register').classList.remove('d-none');
+    }
+
+    window.onload = function() {
+      initChatbot();
+    };
+  </script>
+</body>
+</html>
